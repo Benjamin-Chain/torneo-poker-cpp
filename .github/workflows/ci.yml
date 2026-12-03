@@ -1,0 +1,21 @@
+name: Compilar y probar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar con CMake
+        run: |
+          cmake -S . -B build
+          cmake --build build
+      - name: Correr el torneo de ejemplo
+        shell: bash
+        run: |
+          ./build/torneo < ejemplos/demo.txt | tee salida.txt
+          grep -q "El torneo termino" salida.txt

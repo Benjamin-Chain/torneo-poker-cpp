@@ -1,0 +1,6 @@
+/bin
+/obj
+/build
+torneo
+torneo.exe
+*.o
